@@ -1,0 +1,1434 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECO Shop | Sustainable Living</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #668f4d;
+    --green-dark: #52783d;
+    --black: #333333;
+    --gray: #777;
+    --white: #fff;
+    --light: #f6f7f2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--black);
+    background: var(--white);
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #e9e9e9;
+}
+
+.top-header {
+    min-height: 65px;
+    padding: 12px 4%;
+    display: grid;
+    grid-template-columns: 150px 1fr 110px;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    font-size: 11px;
+    vertical-align: top;
+    letter-spacing: 0;
+}
+
+.search-box {
+    max-width: 685px;
+    width: 100%;
+    justify-self: center;
+    height: 38px;
+    border: 1px solid #d6d6d6;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+    gap: 10px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+.search-box span {
+    font-size: 21px;
+    color: #999;
+}
+
+.header-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.icon-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    font-size: 23px;
+    color: #555;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+    background: var(--green);
+    color: white;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    font-size: 10px;
+    display: grid;
+    place-items: center;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 51px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    overflow-x: auto;
+    padding: 0 15px;
+}
+
+nav button {
+    border: none;
+    background: none;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+nav button:hover,
+nav button.active {
+    color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 355px;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 45px 25px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 4.5vw, 50px);
+    line-height: 1.08;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    color: var(--gray);
+    line-height: 1.7;
+    max-width: 350px;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+    padding: 11px 24px;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.primary-btn:hover {
+    background: var(--green-dark);
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    min-height: 355px;
+    background:
+    url("https://images.unsplash.com/photo-1544816155-12df9643f363?w=1200") center/cover;
+}
+
+/* CATEGORIES */
+
+.categories {
+    padding: 60px 4%;
+    display: grid;
+    grid-template-columns: 155px 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.categories h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--green);
+    font-size: 34px;
+    line-height: 1.1;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    height: 158px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 7px;
+    border: none;
+    background: #eee;
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+.category-card span {
+    position: absolute;
+    bottom: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    border-radius: 25px;
+    padding: 7px 15px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* PRODUCTS SECTION */
+
+.products-section {
+    background: var(--green);
+    padding: 55px 4% 75px;
+    color: white;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.section-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(29px, 4vw, 42px);
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: #e0e8d8;
+    font-size: 15px;
+}
+
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid #d8e2d0;
+    padding: 8px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: white;
+    color: var(--green-dark);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    min-width: 0;
+    color: white;
+}
+
+.product-image {
+    background: white;
+    border-radius: 7px;
+    height: 245px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .35s;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.06);
+}
+
+.discount {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #e7f0df;
+    color: var(--green-dark);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.add-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    border: none;
+    background: white;
+    color: var(--green-dark);
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    font-size: 22px;
+    box-shadow: 0 3px 12px #0002;
+    transition: .2s;
+}
+
+.add-btn:hover {
+    background: var(--green);
+    color: white;
+}
+
+.product-info {
+    padding-top: 10px;
+}
+
+.product-info h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 45px;
+}
+
+.rating {
+    font-size: 12px;
+    color: #ffdf82;
+    margin: 5px 0;
+}
+
+.price {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.old-price {
+    text-decoration: line-through;
+    opacity: .7;
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 40px;
+    grid-column: 1 / -1;
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 55px 4%;
+    text-align: center;
+}
+
+.feature h3 {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.feature p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.feature-icon {
+    font-size: 30px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #283b23;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+footer p {
+    color: #cbd5c4;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* CART DRAWER */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: #0007;
+    z-index: 200;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    height: 100%;
+    width: min(400px, 90%);
+    background: white;
+    z-index: 201;
+    padding: 25px;
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-drawer.show {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 25px;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px 0;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 65px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.cart-item img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.cart-item h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.cart-item p {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+}
+
+.quantity button {
+    border: 1px solid #ddd;
+    background: white;
+    width: 23px;
+    height: 23px;
+    border-radius: 4px;
+}
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #c44;
+    font-size: 17px;
+}
+
+.cart-footer {
+    border-top: 1px solid #eee;
+    padding-top: 18px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 17px;
+    font-weight: 700;
+}
+
+.checkout-btn {
+    width: 100%;
+}
+
+.cart-empty {
+    text-align: center;
+    color: #888;
+    padding: 45px 10px;
+}
+
+/* PRODUCT MODAL */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: #0008;
+}
+
+.modal.show {
+    display: grid;
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    width: min(750px, 100%);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+.modal-content img {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding: 35px 25px;
+    align-self: center;
+}
+
+.modal-info h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 15px;
+}
+
+.modal-info p {
+    color: #777;
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: white;
+    font-size: 24px;
+    z-index: 2;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .top-header {
+        grid-template-columns: 110px 1fr 75px;
+        gap: 10px;
+    }
+
+    nav {
+        justify-content: flex-start;
+        gap: 25px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .categories h2 br {
+        display: none;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .top-header {
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .search-box {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+    }
+
+    .header-actions {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    nav {
+        height: 45px;
+        gap: 22px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        min-height: 270px;
+    }
+
+    .hero-image {
+        min-height: 250px;
+    }
+
+    .categories {
+        padding: 40px 4%;
+    }
+
+    .categories h2 {
+        font-size: 29px;
+    }
+
+    .category-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .category-card {
+        height: 140px;
+    }
+
+    .products-section {
+        padding: 40px 4%;
+    }
+
+    .products-grid {
+        gap: 14px 10px;
+    }
+
+    .product-image {
+        height: 175px;
+    }
+
+    .product-info h3 {
+        font-size: 13px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .modal-content {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-content img {
+        height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top-header">
+
+        <a class="logo" href="#">
+            ECO<span>Shop</span>
+        </a>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="searchInput"
+            placeholder="Search here...">
+        </div>
+
+        <div class="header-actions">
+            <button class="icon-btn" title="Account"
+            onclick="alert('Welcome to ECO Shop!')">♙</button>
+
+            <button class="icon-btn" title="Shopping bag"
+            onclick="openCart()">
+                ♧
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+
+    </div>
+
+    <nav id="navigation">
+        <button class="active" data-category="All">NEW!</button>
+        <button data-category="Clothing">Clothing</button>
+        <button data-category="Bath">Bath</button>
+        <button data-category="Bedding">Bedding</button>
+        <button data-category="Home Goods">Home Goods</button>
+        <button data-category="Furniture">Furniture</button>
+        <button data-category="Footwear">Footwear</button>
+        <button data-category="Accessories">Accessories</button>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Healthy cutlery,<br>healthy body</h1>
+
+        <p>
+            Upgrade your dining experience and
+            begin your path to a healthy you right now.
+        </p>
+
+        <button class="primary-btn"
+        onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+            Learn More
+        </button>
+    </div>
+
+    <div class="hero-image"></div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+    <h2>Category<br>for<br>you</h2>
+
+    <div class="category-list">
+
+        <button class="category-card" onclick="filterCategory('Clothing')">
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500" alt="Clothing">
+            <span>Clothing</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Home Goods')">
+            <img src="https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=500" alt="Home goods">
+            <span>Home Goods</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Bedding')">
+            <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=500" alt="Bedding">
+            <span>Bedding</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Furniture')">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500" alt="Furniture">
+            <span>Furniture</span>
+        </button>
+
+        <button class="category-card" onclick="filterCategory('Accessories')">
+            <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500" alt="Accessories">
+            <span>Accessories</span>
+        </button>
+
+    </div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products-section" id="products">
+
+    <div class="section-heading">
+        <h2>Our Most Wanted Products</h2>
+        <p>Good for environment, good for you</p>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-category="All">All Products</button>
+        <button class="filter-btn" data-category="Bath">Bath</button>
+        <button class="filter-btn" data-category="Clothing">Clothing</button>
+        <button class="filter-btn" data-category="Home Goods">Home Goods</button>
+        <button class="filter-btn" data-category="Footwear">Footwear</button>
+        <button class="filter-btn" data-category="Accessories">Accessories</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="feature">
+        <div class="feature-icon">🌱</div>
+        <h3>Eco Friendly</h3>
+        <p>Products that care about our planet.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Get your products delivered to your door.</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">♻️</div>
+        <h3>Sustainable Living</h3>
+        <p>Make better choices for a better future.</p>
+    </div>
+
+</section>
+
+<footer>
+    <h2 class="logo" style="color:white">ECO Shop</h2>
+    <p>Good for environment, good for you.</p>
+    <p>© 2026 ECO Shop. All rights reserved.</p>
+</footer>
+
+<!-- CART -->
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+
+    <div class="cart-header">
+        <h2>Your Shopping Bag</h2>
+        <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-footer">
+        <div class="total-row">
+            <span>Total</span>
+            <span id="cartTotal">Rp0</span>
+        </div>
+
+        <button class="primary-btn checkout-btn"
+        onclick="checkout()">
+            Checkout
+        </button>
+    </div>
+
+</aside>
+
+<!-- PRODUCT DETAILS -->
+
+<div class="modal" id="productModal" onclick="closeModal(event)">
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+
+/* PRODUCT DATABASE */
+
+const products = [
+
+    {
+        id: 1,
+        name: "Alpine Provisions | Cedar + Sandalwood Hand Soap",
+        category: "Bath",
+        price: 99900,
+        oldPrice: 259000,
+        rate: 4.9,
+        img: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700",
+        description: "Natural hand soap with a refreshing cedar and sandalwood scent."
+    },
+
+    {
+        id: 2,
+        name: "Women's Classic Sole Low Back Wool Slippers",
+        category: "Footwear",
+        price: 79900,
+        oldPrice: 159000,
+        rate: 4.8,
+        img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",
+        description: "Comfortable everyday slippers with a soft natural feel."
+    },
+
+    {
+        id: 3,
+        name: "Large Patterned Eco Hamper Basket",
+        category: "Home Goods",
+        price: 199900,
+        oldPrice: 329900,
+        rate: 4.7,
+        img: "https://images.unsplash.com/photo-1593085260707-5377ba37f868?w=700",
+        description: "A beautiful woven basket for organizing your home."
+    },
+
+    {
+        id: 4,
+        name: "Meliora | Eco Laundry Powder",
+        category: "Bath",
+        price: 159000,
+        oldPrice: 259000,
+        rate: 4.9,
+        img: "https://images.unsplash.com/photo-1603905179139-d1a7f6d3f4c6?w=700",
+        description: "An eco-conscious laundry product for everyday cleaning."
+    },
+
+    {
+        id: 5,
+        name: "Organic Cotton Everyday Shirt",
+        category: "Clothing",
+        price: 129000,
+        oldPrice: 179000,
+        rate: 4.8,
+        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700",
+        description: "A comfortable shirt made for everyday outfits."
+    },
+
+    {
+        id: 6,
+        name: "Natural Wooden Kitchen Set",
+        category: "Home Goods",
+        price: 89900,
+        oldPrice: 120000,
+        rate: 4.6,
+        img: "https://images.unsplash.com/photo-1603199506016-b9a594b593c0?w=700",
+        description: "A simple natural wooden set for your kitchen."
+    },
+
+    {
+        id: 7,
+        name: "Minimalist Bedroom Pillow",
+        category: "Bedding",
+        price: 149000,
+        oldPrice: 199000,
+        rate: 4.7,
+        img: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=700",
+        description: "Soft and comfortable pillow for relaxing."
+    },
+
+    {
+        id: 8,
+        name: "Modern Natural Living Chair",
+        category: "Furniture",
+        price: 499000,
+        oldPrice: 599000,
+        rate: 4.9,
+        img: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=700",
+        description: "A stylish chair with a natural modern design."
+    },
+
+    {
+        id: 9,
+        name: "Minimalist Green Earrings",
+        category: "Accessories",
+        price: 69900,
+        oldPrice: 99000,
+        rate: 4.5,
+        img: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=700",
+        description: "Minimalist accessories for everyday style."
+    },
+
+    {
+        id: 10,
+        name: "Natural Cotton Tote Bag",
+        category: "Accessories",
+        price: 49900,
+        oldPrice: 75000,
+        rate: 4.8,
+        img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=700",
+        description: "A reusable bag for shopping and everyday use."
+    }
+
+];
+
+
+/* CART STORAGE */
+
+let cart = JSON.parse(localStorage.getItem("ecoCart")) || [];
+
+let currentCategory = "All";
+
+const productsGrid = document.getElementById("productsGrid");
+
+
+/* FORMAT PRICE */
+
+function formatPrice(price) {
+    return "Rp" + price.toLocaleString("id-ID");
+}
+
+
+/* RENDER PRODUCTS */
+
+function renderProducts() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const filtered = products.filter(product => {
+
+        const matchesCategory =
+            currentCategory === "All" ||
+            product.category === currentCategory;
+
+        const matchesSearch =
+            product.name.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    if (filtered.length === 0) {
+        productsGrid.innerHTML =
+            '<div class="empty-message">No products found.</div>';
+        return;
+    }
+
+    productsGrid.innerHTML = filtered.map(product => {
+
+        const discount = Math.round(
+            (1 - product.price / product.oldPrice) * 100
+        );
+
+        return `
+
+        <article class="product-card">
+
+            <div class="product-image"
+            onclick="showProduct(${product.id})">
+
+                <img src="${product.img}"
+                alt="${product.name}"
+                loading="lazy">
+
+                <span class="discount">
+                    -${discount}%
+                </span>
+
+                <button class="add-btn"
+                onclick="event.stopPropagation();addToCart(${product.id})"
+                title="Add to cart">+</button>
+
+            </div>
+
+            <div class="product-info">
+
+                <h3>${product.name}</h3>
+
+                <div class="rating">
+                    ★★★★★ <span style="color:white">
+                    ${product.rate}</span>
+                </div>
+
+                <div class="price">
+                    ${formatPrice(product.price)}
+
+                    <span class="old-price">
+                        ${formatPrice(product.oldPrice)}
+                    </span>
+                </div>
+
+            </div>
+
+        </article>
+
+        `;
+
+    }).join("");
+
+}
+
+
+/* FILTER CATEGORY */
+
+function filterCategory(category) {
+
+    currentCategory = category;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.dataset.category === category
+        );
+    });
+
+    document.querySelectorAll("#navigation button").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.dataset.category === category
+        );
+    });
+
+    renderProducts();
+
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* FILTER BUTTONS */
+
+document.querySelectorAll(".filter-btn, #navigation button")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+        filterCategory(button.dataset.category);
+    });
+
+});
+
+
+/* SEARCH */
+
+document.getElementById("searchInput")
+.addEventListener("input", renderProducts);
+
+
+/* ADD TO CART */
+
+function addToCart(id) {
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            id: id,
+            quantity: 1
+        });
+    }
+
+    saveCart();
+
+}
+
+
+/* SAVE CART */
+
+function saveCart() {
+
+    localStorage.setItem("ecoCart", JSON.stringify(cart));
+
+    renderCart();
+
+}
+
+
+/* RENDER CART */
+
+function renderCart() {
+
+    const container = document.getElementById("cartItems");
+
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+
+        container.innerHTML =
+            '<div class="cart-empty">Your shopping bag is empty 🛍️</div>';
+
+    } else {
+
+        container.innerHTML = cart.map(item => {
+
+            const product = products.find(p => p.id === item.id);
+
+            if (!product) return "";
+
+            total += product.price * item.quantity;
+            count += item.quantity;
+
+            return `
+
+            <div class="cart-item">
+
+                <img src="${product.img}" alt="${product.name}">
+
+                <div>
+
+                    <h4>${product.name}</h4>
+
+                    <p>${formatPrice(product.price)}</p>
+
+                    <div class="quantity">
+
+                        <button onclick="changeQuantity(${item.id},-1)">-</button>
+
+                        <span>${item.quantity}</span>
+
+                        <button onclick="changeQuantity(${item.id},1)">+</button>
+
+                    </div>
+
+                </div>
+
+                <button class="remove-btn"
+                onclick="removeItem(${item.id})">×</button>
+
+            </div>
+
+            `;
+
+        }).join("");
+
+    }
+
+    document.getElementById("cartCount").textContent = count;
+
+    document.getElementById("cartTotal").textContent =
+        formatPrice(total);
+
+}
+
+
+/* CHANGE QUANTITY */
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(item => item.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(item => item.id !== id);
+    }
+
+    saveCart();
+
+}
+
+
+/* REMOVE PRODUCT */
+
+function removeItem(id) {
+
+    cart = cart.filter(item => item.id !== id);
+
+    saveCart();
+
+}
+
+
+/* OPEN CART */
+
+function openCart() {
+
+    document.getElementById("cartDrawer").classList.add("show");
+
+    document.getElementById("overlay").classList.add("show");
+
+}
+
+
+/* CLOSE CART */
+
+function closeCart() {
+
+    document.getElementById("cartDrawer").classList.remove("show");
+
+    document.getElementById("overlay").classList.remove("show");
+
+}
+
+
+/* PRODUCT DETAILS */
+
+function showProduct(id) {
+
+    const product = products.find(p => p.id === id);
+
+    if (!product) return;
+
+    document.getElementById("modalContent").innerHTML = `
+
+        <button class="modal-close"
+        onclick="document.getElementById('productModal').classList.remove('show')">
+            ×
+        </button>
+
+        <img src="${product.img}" alt="${product.name}">
+
+        <div class="modal-info">
+
+            <h2>${product.name}</h2>
+
+            <div class="rating">★★★★★ ${product.rate}</div>
+
+            <p>${product.description}</p>
+
+            <h3 style="color:var(--green);margin-bottom:20px">
+                ${formatPrice(product.price)}
+            </h3>
+
+            <button class="primary-btn"
+            onclick="addToCart(${product.id});document.getElementById('productModal').classList.remove('show');openCart()">
+                Add To Cart
+            </button>
+
+        </div>
+
+    `;
+
+    document.getElementById("productModal").classList.add("show");
+
+}
+
+
+/* CLOSE MODAL */
+
+function closeModal(event) {
+
+    if (event.target.id === "productModal") {
+        event.target.classList.remove("show");
+    }
+
+}
+
+
+/* CHECKOUT */
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    alert("Your order is ready! Connect a payment system to complete checkout.");
+
+}
+
+
+/* INITIALIZATION */
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
